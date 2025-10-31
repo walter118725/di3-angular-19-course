@@ -28,56 +28,99 @@ import { RelativeDatePipe } from '../../../../shared/pipes/relative-date.pipe';
     <div class="container-fluid py-4">
       @if (loading) {
         <div class="text-center py-5">
-          <div class="spinner-border text-primary" role="status">
+          <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
             <span class="visually-hidden">Cargando...</span>
           </div>
+          <p class="text-muted mt-3">Cargando información...</p>
         </div>
       } @else if (pet) {
+        <!-- Page Header -->
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="page-header">
+              <div class="d-flex align-items-center">
+                <div class="pet-avatar">
+                  <i class="bi bi-heart-pulse-fill"></i>
+                </div>
+                <div class="ms-3">
+                  <h2 class="mb-1">{{ pet.name }}</h2>
+                  <p class="text-muted mb-0">
+                    {{ pet.type | petType }} • {{ pet.breed }} • {{ pet.birthDate | petAge }}
+                  </p>
+                </div>
+              </div>
+              <a routerLink="/intranet/pets" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div class="row">
           <!-- Pet Info Card -->
           <div class="col-lg-4 mb-4">
-            <div class="card shadow-sm">
-              <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">{{ pet.name }}</h5>
+            <div class="card info-card shadow">
+              <div class="card-header">
+                <h5 class="mb-0">
+                  <i class="bi bi-info-circle"></i> Información General
+                </h5>
               </div>
               <div class="card-body">
-                <div class="mb-3">
-                  <label class="text-muted small">Tipo</label>
-                  <div class="fw-bold">{{ pet.type | petType }}</div>
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-paw"></i> Tipo
+                  </div>
+                  <div class="info-value">{{ pet.type | petType }}</div>
                 </div>
-                <div class="mb-3">
-                  <label class="text-muted small">Raza</label>
-                  <div class="fw-bold">{{ pet.breed }}</div>
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-card-text"></i> Raza
+                  </div>
+                  <div class="info-value">{{ pet.breed }}</div>
                 </div>
-                <div class="mb-3">
-                  <label class="text-muted small">Género</label>
-                  <div class="fw-bold">{{ pet.gender === 'male' ? 'Macho' : 'Hembra' }}</div>
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-gender-ambiguous"></i> Género
+                  </div>
+                  <div class="info-value">
+                    {{ pet.gender === 'male' ? '♂ Macho' : '♀ Hembra' }}
+                  </div>
                 </div>
-                <div class="mb-3">
-                  <label class="text-muted small">Edad</label>
-                  <div class="fw-bold">{{ pet.birthDate | petAge }}</div>
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-calendar-event"></i> Edad
+                  </div>
+                  <div class="info-value">{{ pet.birthDate | petAge }}</div>
                 </div>
-                <div class="mb-3">
-                  <label class="text-muted small">Color</label>
-                  <div class="fw-bold">{{ pet.color }}</div>
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-palette"></i> Color
+                  </div>
+                  <div class="info-value">{{ pet.color }}</div>
                 </div>
-                <div class="mb-3">
-                  <label class="text-muted small">Peso</label>
-                  <div class="fw-bold">{{ pet.weight }} kg</div>
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-speedometer2"></i> Peso
+                  </div>
+                  <div class="info-value">{{ pet.weight }} kg</div>
                 </div>
                 @if (pet.microchipNumber) {
-                  <div class="mb-3">
-                    <label class="text-muted small">Microchip</label>
-                    <div class="fw-bold">{{ pet.microchipNumber }}</div>
+                  <div class="info-item">
+                    <div class="info-label">
+                      <i class="bi bi-upc-scan"></i> Microchip
+                    </div>
+                    <div class="info-value">{{ pet.microchipNumber }}</div>
                   </div>
                 }
 
-                <div class="d-grid gap-2 mt-4">
-                  <a [routerLink]="['/intranet/medical-history', pet.id]" class="btn btn-success">
-                    Ver Historial Médico
+                <div class="action-buttons mt-4">
+                  <a [routerLink]="['/intranet/medical-history', pet.id]" class="btn btn-success btn-action">
+                    <i class="bi bi-clipboard-pulse"></i>
+                    <span>Ver Historial Médico</span>
                   </a>
-                  <a [routerLink]="['/intranet/appointments/new']" [queryParams]="{petId: pet.id}" class="btn btn-primary">
-                    Agendar Cita
+                  <a [routerLink]="['/intranet/appointments/new']" [queryParams]="{petId: pet.id}" class="btn btn-primary btn-action">
+                    <i class="bi bi-calendar-plus"></i>
+                    <span>Agendar Cita</span>
                   </a>
                 </div>
               </div>
@@ -85,23 +128,32 @@ import { RelativeDatePipe } from '../../../../shared/pipes/relative-date.pipe';
 
             <!-- Owner Info Card -->
             @if (owner) {
-              <div class="card shadow-sm mt-3">
+              <div class="card owner-card shadow mt-3">
                 <div class="card-header">
-                  <h6 class="mb-0">Información del Dueño</h6>
+                  <h6 class="mb-0">
+                    <i class="bi bi-person-circle"></i> Dueño
+                  </h6>
                 </div>
                 <div class="card-body">
-                  <div class="mb-2">
-                    <strong>{{ owner.firstName }} {{ owner.lastName }}</strong>
+                  <div class="owner-name">
+                    {{ owner.firstName }} {{ owner.lastName }}
                   </div>
-                  <div class="mb-2">
-                    <i class="bi bi-envelope"></i> {{ owner.email }}
+                  <div class="owner-contact">
+                    <div class="contact-item">
+                      <i class="bi bi-envelope-fill"></i>
+                      <span>{{ owner.email }}</span>
+                    </div>
+                    <div class="contact-item">
+                      <i class="bi bi-telephone-fill"></i>
+                      <span>{{ owner.phone }}</span>
+                    </div>
                   </div>
-                  <div class="mb-2">
-                    <i class="bi bi-telephone"></i> {{ owner.phone }}
-                  </div>
-                  <div class="small text-muted">
-                    {{ owner.address }}<br>
-                    {{ owner.city }}, {{ owner.state }} {{ owner.zipCode }}
+                  <div class="owner-address">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <div>
+                      {{ owner.address }}<br>
+                      {{ owner.city }}, {{ owner.state }} {{ owner.zipCode }}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -110,12 +162,16 @@ import { RelativeDatePipe } from '../../../../shared/pipes/relative-date.pipe';
 
           <!-- Appointments List -->
           <div class="col-lg-8">
-            <div class="card shadow-sm">
-              <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">Próximas Citas</h5>
-                <a [routerLink]="['/intranet/appointments/new']" [queryParams]="{petId: pet.id}" class="btn btn-sm btn-primary">
-                  Nueva Cita
-                </a>
+            <div class="card appointments-card shadow">
+              <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h5 class="mb-0">
+                    <i class="bi bi-calendar-check"></i> Próximas Citas
+                  </h5>
+                  <a [routerLink]="['/intranet/appointments/new']" [queryParams]="{petId: pet.id}" class="btn btn-sm btn-light">
+                    <i class="bi bi-plus-circle"></i> Nueva Cita
+                  </a>
+                </div>
               </div>
               <div class="card-body">
                 @if (upcomingAppointments.length === 0) {
@@ -144,9 +200,11 @@ import { RelativeDatePipe } from '../../../../shared/pipes/relative-date.pipe';
               </div>
             </div>
 
-            <div class="card shadow-sm mt-3">
+            <div class="card history-card shadow mt-3">
               <div class="card-header">
-                <h5 class="mb-0">Historial de Citas</h5>
+                <h5 class="mb-0">
+                  <i class="bi bi-clock-history"></i> Historial de Citas
+                </h5>
               </div>
               <div class="card-body">
                 @if (pastAppointments.length === 0) {
@@ -183,19 +241,222 @@ import { RelativeDatePipe } from '../../../../shared/pipes/relative-date.pipe';
             </div>
           </div>
         </div>
-
-        <div class="mt-3">
-          <a routerLink="/intranet/pets" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Volver a la lista
-          </a>
-        </div>
       } @else {
-        <div class="alert alert-warning">
+        <div class="alert alert-danger">
+          <i class="bi bi-exclamation-triangle"></i>
           Mascota no encontrada
         </div>
       }
     </div>
-  `
+  `,
+  styles: [`
+    .page-header {
+      background: white;
+      padding: 1.5rem 2rem;
+      border-radius: 15px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .pet-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .page-header h2 {
+      color: #2c3e50;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 5px 25px rgba(0,0,0,0.12) !important;
+    }
+
+    .info-card .card-header {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: white;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .info-card .card-header h5 {
+      color: white;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .info-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-size: 0.8125rem;
+      color: #6c757d;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-label i {
+      margin-right: 0.25rem;
+      color: #667eea;
+    }
+
+    .info-value {
+      font-size: 1.125rem;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 2px solid #f0f0f0;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn-action i {
+      font-size: 1.25rem;
+    }
+
+    .owner-card .card-header {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      padding: 1rem 1.5rem;
+    }
+
+    .owner-card .card-header h6 {
+      color: white;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .owner-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+
+    .owner-contact {
+      margin-bottom: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+      color: #495057;
+    }
+
+    .contact-item i {
+      color: #667eea;
+      font-size: 1rem;
+    }
+
+    .owner-address {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+
+    .owner-address i {
+      color: #dc3545;
+      margin-top: 0.125rem;
+      flex-shrink: 0;
+    }
+
+    .appointments-card .card-header,
+    .history-card .card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .appointments-card .card-header h5,
+    .history-card .card-header h5 {
+      color: white;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .btn-light {
+      background: white;
+      color: #667eea;
+      font-weight: 600;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-light:hover {
+      background: rgba(255,255,255,0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    @media (max-width: 768px) {
+      .page-header {
+        padding: 1.25rem 1.5rem;
+      }
+
+      .pet-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+
+      .page-header h2 {
+        font-size: 1.5rem;
+      }
+    }
+  `]
 })
 export default class PetDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);

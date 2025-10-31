@@ -15,17 +15,30 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
   template: `
     <div class="container-fluid py-4">
       <div class="row">
-        <div class="col-lg-8 mx-auto">
-          <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-              <h4 class="mb-0">Agendar Nueva Cita</h4>
+        <div class="col-lg-10 mx-auto">
+          <div class="card shadow-lg">
+            <div class="card-header">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-calendar-plus-fill me-3 fs-3"></i>
+                <div>
+                  <h4 class="mb-0">Agendar Nueva Cita</h4>
+                  <small class="text-white-50">Complete el formulario para agendar una cita</small>
+                </div>
+              </div>
             </div>
-            <div class="card-body">
+            <div class="card-body p-4">
               <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
-                <div class="row">
+                <!-- Owner & Pet Section -->
+                <div class="form-section mb-4">
+                  <h5 class="section-title">
+                    <i class="bi bi-people-fill"></i> Información del Paciente
+                  </h5>
+                  <div class="row">
                   <!-- Owner Selection -->
                   <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Dueño *</label>
+                    <label class="form-label fw-bold">
+                      <i class="bi bi-person"></i> Dueño *
+                    </label>
                     <select class="form-select" formControlName="ownerId"
                       (change)="onOwnerChange()"
                       [class.is-invalid]="isFieldInvalid('ownerId')">
@@ -45,7 +58,9 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
 
                   <!-- Pet Selection -->
                   <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Mascota *</label>
+                    <label class="form-label fw-bold">
+                      <i class="bi bi-heart"></i> Mascota *
+                    </label>
                     <select class="form-select" formControlName="petId"
                       [class.is-invalid]="isFieldInvalid('petId')">
                       <option value="">Seleccionar mascota...</option>
@@ -61,10 +76,20 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
                       </div>
                     }
                   </div>
+                  </div>
+                </div>
 
+                <!-- Appointment Details Section -->
+                <div class="form-section mb-4">
+                  <h5 class="section-title">
+                    <i class="bi bi-calendar-event"></i> Detalles de la Cita
+                  </h5>
+                  <div class="row">
                   <!-- Appointment Type -->
                   <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Tipo de Cita *</label>
+                    <label class="form-label fw-bold">
+                      <i class="bi bi-tag"></i> Tipo de Cita *
+                    </label>
                     <select class="form-select" formControlName="type"
                       [class.is-invalid]="isFieldInvalid('type')">
                       <option value="">Seleccionar...</option>
@@ -84,7 +109,9 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
 
                   <!-- Date Selection -->
                   <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Fecha *</label>
+                    <label class="form-label fw-bold">
+                      <i class="bi bi-calendar3"></i> Fecha *
+                    </label>
                     <input type="date" class="form-control" formControlName="appointmentDate"
                       [min]="minDate"
                       (change)="onDateChange()"
@@ -98,7 +125,9 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
 
                   <!-- Time Selection -->
                   <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Hora *</label>
+                    <label class="form-label fw-bold">
+                      <i class="bi bi-clock"></i> Hora *
+                    </label>
                     @if (loadingSlots) {
                       <div class="form-control">
                         <span class="spinner-border spinner-border-sm"></span> Cargando horarios...
@@ -123,7 +152,9 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
 
                   <!-- Duration -->
                   <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Duración (minutos)</label>
+                    <label class="form-label fw-bold">
+                      <i class="bi bi-hourglass-split"></i> Duración (minutos)
+                    </label>
                     <select class="form-select" formControlName="duration">
                       <option value="20">20 minutos</option>
                       <option value="30">30 minutos</option>
@@ -136,7 +167,9 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
 
                   <!-- Reason -->
                   <div class="col-12 mb-3">
-                    <label class="form-label fw-bold">Motivo de la Cita *</label>
+                    <label class="form-label fw-bold">
+                      <i class="bi bi-chat-left-text"></i> Motivo de la Cita *
+                    </label>
                     <input type="text" class="form-control" formControlName="reason"
                       placeholder="Ej: Revisión anual, vacunación, problemas de salud..."
                       [class.is-invalid]="isFieldInvalid('reason')">
@@ -149,20 +182,26 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
 
                   <!-- Notes -->
                   <div class="col-12 mb-3">
-                    <label class="form-label">Notas Adicionales</label>
+                    <label class="form-label">
+                      <i class="bi bi-file-text"></i> Notas Adicionales
+                    </label>
                     <textarea class="form-control" formControlName="notes"
                       rows="3"
                       placeholder="Información adicional relevante (opcional)"></textarea>
                   </div>
+                  </div>
                 </div>
 
-                <div class="d-flex gap-2 justify-content-end">
-                  <button type="button" class="btn btn-secondary" (click)="goBack()">
-                    Cancelar
+                <!-- Form Actions -->
+                <div class="form-actions">
+                  <button type="button" class="btn btn-lg btn-secondary" (click)="goBack()">
+                    <i class="bi bi-x-circle"></i> Cancelar
                   </button>
-                  <button type="submit" class="btn btn-primary" [disabled]="submitting">
+                  <button type="submit" class="btn btn-lg btn-primary" [disabled]="submitting">
                     @if (submitting) {
                       <span class="spinner-border spinner-border-sm me-2"></span>
+                    } @else {
+                      <i class="bi bi-check-circle me-2"></i>
                     }
                     Agendar Cita
                   </button>
@@ -173,7 +212,139 @@ import { AppointmentType, AppointmentSlot } from '../../../../interfaces/appoint
         </div>
       </div>
     </div>
-  `
+  `,
+  styles: [`
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 1.5rem 2rem;
+    }
+
+    .card-header h4 {
+      color: white;
+      font-weight: 700;
+    }
+
+    .form-section {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      color: #667eea;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid #e9ecef;
+    }
+
+    .section-title i {
+      margin-right: 0.5rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-label i {
+      color: #667eea;
+      margin-right: 0.25rem;
+    }
+
+    .form-control, .form-select {
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
+    }
+
+    .form-control.is-invalid, .form-select.is-invalid {
+      border-color: #dc3545;
+    }
+
+    .invalid-feedback {
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      padding-top: 2rem;
+      border-top: 2px solid #e9ecef;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      border-radius: 10px;
+      padding: 0.625rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    }
+
+    .spinner-border-sm {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .card-header {
+        padding: 1.25rem 1.5rem;
+      }
+
+      .card-body {
+        padding: 1.5rem !important;
+      }
+
+      .form-section {
+        padding: 1rem;
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+      }
+    }
+  `]
 })
 export default class AppointmentNewComponent implements OnInit {
   private fb = inject(FormBuilder);

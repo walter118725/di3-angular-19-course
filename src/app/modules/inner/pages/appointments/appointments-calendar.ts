@@ -29,6 +29,7 @@ interface CalendarDay {
     HighlightUpcomingDirective,
     FormsModule
   ],
+  styleUrls: ['./appointments-calendar-styles.css'],
   template: `
     <div class="container-fluid py-4">
       <div class="row mb-4">

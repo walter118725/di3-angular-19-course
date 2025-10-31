@@ -13,44 +13,57 @@ import { PetType, PetGender } from '../../../../interfaces/pet.interface';
   template: `
     <div class="container-fluid py-4">
       <div class="row">
-        <div class="col-lg-8 mx-auto">
-          <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-              <h4 class="mb-0">Registro de Nueva Mascota</h4>
+        <div class="col-lg-10 mx-auto">
+          <div class="card shadow-lg">
+            <div class="card-header">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-heart-pulse-fill me-3 fs-3"></i>
+                <div>
+                  <h4 class="mb-0">Registro de Nueva Mascota</h4>
+                  <small class="text-white-50">Complete el formulario con los datos de la mascota</small>
+                </div>
+              </div>
             </div>
-            <div class="card-body">
+            <div class="card-body p-4">
               <form [formGroup]="petForm" (ngSubmit)="onSubmit()">
-                <div class="row">
-                  <!-- Owner Selection -->
-                  <div class="col-md-12 mb-3">
-                    <label class="form-label fw-bold">Dueño *</label>
-                    <div class="d-flex gap-2">
-                      <select class="form-select" formControlName="ownerId"
-                        [class.is-invalid]="isFieldInvalid('ownerId')">
-                        <option value="">Seleccionar dueño...</option>
-                        @for (owner of owners; track owner.id) {
-                          <option [value]="owner.id">
-                            {{ owner.firstName }} {{ owner.lastName }} - {{ owner.email }}
-                          </option>
-                        }
-                      </select>
-                      <button type="button" class="btn btn-outline-primary" (click)="showOwnerForm = !showOwnerForm">
-                        {{ showOwnerForm ? 'Cancelar' : 'Nuevo Dueño' }}
-                      </button>
-                    </div>
-                    @if (isFieldInvalid('ownerId')) {
-                      <div class="invalid-feedback d-block">
-                        Por favor seleccione un dueño
-                      </div>
-                    }
-                  </div>
-
-                  <!-- New Owner Form -->
-                  @if (showOwnerForm) {
+                <!-- Owner Section -->
+                <div class="form-section mb-4">
+                  <h5 class="section-title">
+                    <i class="bi bi-person-circle"></i> Información del Dueño
+                  </h5>
+                  <div class="row">
                     <div class="col-12 mb-3">
-                      <div class="card bg-light">
-                        <div class="card-body">
-                          <h6 class="card-title">Datos del Nuevo Dueño</h6>
+                      <label class="form-label fw-bold">Dueño *</label>
+                      <div class="d-flex gap-2">
+                        <select class="form-select form-select-lg" formControlName="ownerId"
+                          [class.is-invalid]="isFieldInvalid('ownerId')">
+                          <option value="">Seleccionar dueño...</option>
+                          @for (owner of owners; track owner.id) {
+                            <option [value]="owner.id">
+                              {{ owner.firstName }} {{ owner.lastName }} - {{ owner.email }}
+                            </option>
+                          }
+                        </select>
+                        <button type="button" class="btn btn-lg" [class.btn-outline-primary]="!showOwnerForm" [class.btn-secondary]="showOwnerForm" (click)="showOwnerForm = !showOwnerForm">
+                          <i class="bi" [class.bi-plus-circle]="!showOwnerForm" [class.bi-x-circle]="showOwnerForm"></i>
+                          {{ showOwnerForm ? 'Cancelar' : 'Nuevo' }}
+                        </button>
+                      </div>
+                      @if (isFieldInvalid('ownerId')) {
+                        <div class="invalid-feedback d-block">
+                          Por favor seleccione un dueño
+                        </div>
+                      }
+                    </div>
+
+                    <!-- New Owner Form -->
+                    @if (showOwnerForm) {
+                      <div class="col-12 mb-3">
+                        <div class="owner-form-card">
+                          <div class="card-body">
+                            <h6 class="card-title">
+                              <i class="bi bi-person-plus-fill text-primary"></i> Datos del Nuevo Dueño
+                            </h6>
                           <form [formGroup]="ownerForm">
                             <div class="row">
                               <div class="col-md-6 mb-2">
@@ -94,8 +107,8 @@ import { PetType, PetGender } from '../../../../interfaces/pet.interface';
                                   [class.is-invalid]="isOwnerFieldInvalid('zipCode')">
                               </div>
                               <div class="col-12">
-                                <button type="button" class="btn btn-sm btn-success" (click)="createOwner()">
-                                  Crear Dueño
+                                <button type="button" class="btn btn-success" (click)="createOwner()">
+                                  <i class="bi bi-check-circle"></i> Crear Dueño
                                 </button>
                               </div>
                             </div>
@@ -103,9 +116,16 @@ import { PetType, PetGender } from '../../../../interfaces/pet.interface';
                         </div>
                       </div>
                     </div>
-                  }
+                    }
+                  </div>
+                </div>
 
-                  <!-- Pet Details -->
+                <!-- Pet Details Section -->
+                <div class="form-section mb-4">
+                  <h5 class="section-title">
+                    <i class="bi bi-heart-fill"></i> Información de la Mascota
+                  </h5>
+                  <div class="row">
                   <div class="col-md-6 mb-3">
                     <label class="form-label fw-bold">Nombre de la Mascota *</label>
                     <input type="text" class="form-control" formControlName="name"
@@ -198,19 +218,25 @@ import { PetType, PetGender } from '../../../../interfaces/pet.interface';
                   </div>
 
                   <div class="col-md-12 mb-3">
-                    <label class="form-label">Número de Microchip</label>
+                    <label class="form-label">
+                      <i class="bi bi-upc-scan"></i> Número de Microchip
+                    </label>
                     <input type="text" class="form-control" formControlName="microchipNumber"
-                      placeholder="Opcional">
+                      placeholder="Opcional - Ej: 123456789012345">
+                  </div>
                   </div>
                 </div>
 
-                <div class="d-flex gap-2 justify-content-end">
-                  <button type="button" class="btn btn-secondary" (click)="goBack()">
-                    Cancelar
+                <!-- Form Actions -->
+                <div class="form-actions">
+                  <button type="button" class="btn btn-lg btn-secondary" (click)="goBack()">
+                    <i class="bi bi-x-circle"></i> Cancelar
                   </button>
-                  <button type="submit" class="btn btn-primary" [disabled]="submitting">
+                  <button type="submit" class="btn btn-lg btn-primary" [disabled]="submitting">
                     @if (submitting) {
                       <span class="spinner-border spinner-border-sm me-2"></span>
+                    } @else {
+                      <i class="bi bi-check-circle me-2"></i>
                     }
                     Registrar Mascota
                   </button>
@@ -221,7 +247,164 @@ import { PetType, PetGender } from '../../../../interfaces/pet.interface';
         </div>
       </div>
     </div>
-  `
+  `,
+  styles: [`
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 1.5rem 2rem;
+    }
+
+    .card-header h4 {
+      color: white;
+      font-weight: 700;
+    }
+
+    .form-section {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      color: #667eea;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid #e9ecef;
+    }
+
+    .section-title i {
+      margin-right: 0.5rem;
+    }
+
+    .owner-form-card {
+      background: white;
+      border: 2px dashed #dee2e6;
+      border-radius: 10px;
+      padding: 1.5rem;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .owner-form-card .card-title {
+      color: #495057;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-label i {
+      color: #667eea;
+      margin-right: 0.25rem;
+    }
+
+    .form-control, .form-select {
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
+    }
+
+    .form-control.is-invalid, .form-select.is-invalid {
+      border-color: #dc3545;
+    }
+
+    .invalid-feedback {
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      padding-top: 2rem;
+      border-top: 2px solid #e9ecef;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      border-radius: 10px;
+      padding: 0.625rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    }
+
+    @media (max-width: 768px) {
+      .card-header {
+        padding: 1.25rem 1.5rem;
+      }
+
+      .card-body {
+        padding: 1.5rem !important;
+      }
+
+      .form-section {
+        padding: 1rem;
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+      }
+    }
+  `]
 })
 export default class PetRegisterComponent implements OnInit {
   private fb = inject(FormBuilder);
