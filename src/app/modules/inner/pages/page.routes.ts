@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { hasRoleGuard } from '../../../core/guards/has-role.guard'; // Roles based guard
 
+
 export default [
   {
     path: '',
@@ -14,7 +15,8 @@ export default [
   {
     path: 'reports',
     canActivate: [hasRoleGuard(['manager', 'admin'])],
-    loadComponent: () => import('./reports/reports'), // manager
+    loadComponent: () => import('./reports/reports'),
+    
   },
   {
     path: 'admin',
