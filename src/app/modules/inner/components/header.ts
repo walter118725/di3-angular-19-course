@@ -10,8 +10,11 @@ import { HasRoleDirective } from '../../../core/hasRole.directive';
   selector: 'app-header',
   template: `
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
-      <div class="container">
-        <a class="navbar-brand" href="#">App con roles en Angular</a>
+      <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/intranet">
+          <i class="bi bi-heart-pulse-fill text-danger"></i>
+          Clínica Veterinaria
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -19,49 +22,51 @@ import { HasRoleDirective } from '../../../core/hasRole.directive';
           <ul class="navbar-nav me-auto">
             <li class="nav-item">
               <a
-                class="nav-link active"
+                class="nav-link"
                 [routerLinkActiveOptions]="{ exact: true }"
                 routerLinkActive="active"
                 routerLink="/intranet"
               >
-                Dashboard
+                <i class="bi bi-speedometer2"></i> Dashboard
               </a>
             </li>
             <li class="nav-item">
               <a
-                class="nav-link active"
-                *hasRole="['sales', 'admin']"
+                class="nav-link"
                 routerLinkActive="active"
-                routerLink="/intranet/orders"
+                routerLink="/intranet/pets"
               >
-                Órdenes
+                <i class="bi bi-heart"></i> Mascotas
               </a>
             </li>
             <li class="nav-item">
               <a
-                class="nav-link active"
-                *hasRole="['manager', 'admin']"
+                class="nav-link"
                 routerLinkActive="active"
-                routerLink="/intranet/reports"
+                routerLink="/intranet/appointments"
               >
-                Reportes
+                <i class="bi bi-calendar-check"></i> Citas
               </a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" *hasRole="['vet-staff', 'admin']">
               <a
-                class="nav-link active"
-                *hasRole="['admin']"
+                class="nav-link"
+                routerLinkActive="active"
+                routerLink="/intranet/pets/register"
+              >
+                <i class="bi bi-plus-circle"></i> Nueva Mascota
+              </a>
+            </li>
+            <li class="nav-item" *hasRole="['admin']">
+              <a
+                class="nav-link"
                 routerLinkActive="active"
                 routerLink="/intranet/admin"
               >
-                Admin
+                <i class="bi bi-gear"></i> Admin
               </a>
             </li>
           </ul>
-          <form class="d-flex" role="search">
-            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-            <button class="btn btn-outline-success" type="submit">Search</button>
-          </form>
         </div>
       </div>
     </nav>
