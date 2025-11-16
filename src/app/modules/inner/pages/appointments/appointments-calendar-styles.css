@@ -1,0 +1,272 @@
+/* Appointments Calendar Styles - Veterinaria ATE */
+
+/* Calendar Grid Improvements */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  background-color: #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.calendar-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-day {
+  background-color: white;
+  padding: 12px;
+  min-height: 100px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.calendar-day:hover {
+  background-color: #f0f7ff;
+  transform: scale(1.02);
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
+}
+
+.calendar-day.other-month {
+  background-color: #f8f9fa;
+  opacity: 0.5;
+}
+
+.calendar-day.today {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+  font-weight: bold;
+  box-shadow: inset 0 0 0 2px #ffc107;
+}
+
+.calendar-day.selected {
+  background: linear-gradient(135deg, #cfe2ff 0%, #9ec5fe 100%);
+  box-shadow: inset 0 0 0 3px #0d6efd;
+}
+
+.calendar-day.has-appointments {
+  background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+}
+
+.calendar-day.has-appointments::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: #0d6efd;
+  border-radius: 50%;
+}
+
+.day-number {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #2c3e50;
+}
+
+.appointment-count {
+  font-size: 0.7rem;
+  color: #0d6efd;
+  font-weight: 600;
+  background: rgba(13, 110, 253, 0.1);
+  padding: 2px 6px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* Card Improvements */
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 15px 15px 0 0 !important;
+  padding: 1rem 1.5rem;
+}
+
+.card-header h5, .card-header h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.card-header .btn {
+  border-color: white;
+  color: white;
+}
+
+.card-header .btn:hover {
+  background: white;
+  color: #667eea;
+}
+
+/* Appointment List Items */
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+  background-color: #f8f9fa;
+  padding-left: 1.5rem;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* Badge Improvements */
+.badge {
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+.badge-sm {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+}
+
+/* Navigation Buttons */
+.btn-outline-secondary {
+  border-width: 2px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Legend/Info Section */
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.legend-item .badge {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  display: inline-block;
+}
+
+/* Appointment Detail Cards */
+.appointment-detail {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid #0d6efd;
+  transition: all 0.3s ease;
+}
+
+.appointment-detail:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateX(4px);
+}
+
+/* Loading State */
+.spinner-border {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.empty-state i {
+  font-size: 4rem;
+  color: #dee2e6;
+  margin-bottom: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .calendar-day {
+    min-height: 70px;
+    padding: 8px;
+  }
+
+  .day-number {
+    font-size: 0.8rem;
+  }
+
+  .appointment-count {
+    font-size: 0.65rem;
+  }
+
+  .calendar-header {
+    padding: 10px 5px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeIn 0.5s ease;
+}
+
+/* Month/Year Title */
+.card-header h5 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Icons */
+.bi {
+  vertical-align: middle;
+}
+
+/* Highlight borders for highlighted appointments */
+.border-start {
+  border-left-width: 4px !important;
+  border-left-style: solid !important;
+}
+
+.border-4 {
+  border-width: 4px !important;
+}

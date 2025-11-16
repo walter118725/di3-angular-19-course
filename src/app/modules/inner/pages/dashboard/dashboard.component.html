@@ -1,226 +1,229 @@
-<div class="container-fluid">
-  <div class="row">
-    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
-      <div class="position-sticky pt-3 sidebar-sticky">
-        <ul class="nav flex-column">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#">
-              <span data-feather="home" class="align-text-bottom"></span>
-              Dashboard
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="file" class="align-text-bottom"></span>
-              Orders
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="shopping-cart" class="align-text-bottom"></span>
-              Products
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="users" class="align-text-bottom"></span>
-              Customers
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="bar-chart-2" class="align-text-bottom"></span>
-              Reports
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="layers" class="align-text-bottom"></span>
-              Integrations
-            </a>
-          </li>
-        </ul>
+<div class="container-fluid py-4">
+  <!-- Welcome Section -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>Bienvenido a la Clínica Veterinaria</h2>
+      <p class="text-muted">Panel de control y gestión</p>
+    </div>
+  </div>
 
-        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted text-uppercase">
-          <span>Saved reports</span>
-          <a class="link-secondary" href="#" aria-label="Add a new report">
-            <span data-feather="plus-circle" class="align-text-bottom"></span>
-          </a>
-        </h6>
-        <ul class="nav flex-column mb-2">
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="file-text" class="align-text-bottom"></span>
-              Current month
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="file-text" class="align-text-bottom"></span>
-              Last quarter
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="file-text" class="align-text-bottom"></span>
-              Social engagement
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">
-              <span data-feather="file-text" class="align-text-bottom"></span>
-              Year-end sale
-            </a>
-          </li>
-        </ul>
-      </div>
-    </nav>
-
-    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-        <h1 class="h2">Dashboard</h1>
-        <div class="btn-toolbar mb-2 mb-md-0">
-          <div class="btn-group me-2">
-            <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
+  <!-- Stats Cards -->
+  <div class="row mb-4 g-3">
+    <div class="col-md-3 mb-3">
+      <div class="card stats-card card-primary-gradient">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="card-subtitle mb-2">Citas Hoy</h6>
+              <h2 class="card-title mb-0">{{ stats.todayAppointments }}</h2>
+            </div>
+            <i class="bi bi-calendar-check"></i>
           </div>
-          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
-            <span data-feather="calendar" class="align-text-bottom"></span>
-            This week
-          </button>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/intranet/appointments" class="text-white text-decoration-none small">
+            Ver calendario <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card stats-card card-success-gradient">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="card-subtitle mb-2">Esta Semana</h6>
+              <h2 class="card-title mb-0">{{ stats.weekAppointments }}</h2>
+            </div>
+            <i class="bi bi-calendar-week"></i>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/intranet/appointments" class="text-white text-decoration-none small">
+            Ver detalles <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card stats-card card-info-gradient">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="card-subtitle mb-2">Mascotas Activas</h6>
+              <h2 class="card-title mb-0">{{ stats.totalActivePets }}</h2>
+            </div>
+            <i class="bi bi-heart-pulse"></i>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/intranet/pets" class="text-white text-decoration-none small">
+            Ver mascotas <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card stats-card card-warning-gradient">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="card-subtitle mb-2">Citas Pendientes</h6>
+              <h2 class="card-title mb-0">{{ stats.pendingAppointments }}</h2>
+            </div>
+            <i class="bi bi-clock-history"></i>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/intranet/appointments" class="text-dark text-decoration-none small">
+            Gestionar <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Today's Appointments -->
+    <div class="col-lg-8 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">
+            <i class="bi bi-calendar-day text-primary"></i> Citas de Hoy
+          </h5>
+          <a routerLink="/intranet/appointments/new" class="btn btn-sm btn-primary">
+            <i class="bi bi-plus-circle"></i> Nueva Cita
+          </a>
+        </div>
+        <div class="card-body">
+          @if (loading) {
+            <div class="text-center py-4">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+              </div>
+            </div>
+          } @else if (todayAppointments.length === 0) {
+            <div class="text-center py-5 text-muted">
+              <i class="bi bi-calendar-x fs-1"></i>
+              <p class="mt-3">No hay citas programadas para hoy</p>
+              <a routerLink="/intranet/appointments/new" class="btn btn-outline-primary">
+                Agendar una cita
+              </a>
+            </div>
+          } @else {
+            <div class="list-group list-group-flush">
+              @for (appointment of todayAppointments; track appointment.id) {
+                <div class="list-group-item appointment-card" [appHighlightUpcoming]="appointment.appointmentDate">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                      <div class="d-flex align-items-center mb-2 flex-wrap gap-2">
+                        <span class="appointment-time">{{ appointment.appointmentTime }}</span>
+                        <span [class]="getStatusBadgeClass(appointment.status)">
+                          {{ appointment.status | appointmentStatus }}
+                        </span>
+                        <span class="badge bg-light text-dark">
+                          {{ appointment.type | appointmentType }}
+                        </span>
+                      </div>
+                      <div class="mb-2">
+                        <i class="bi bi-heart-fill text-danger me-1"></i>
+                        <strong>Mascota ID:</strong> <span class="text-muted">{{ appointment.petId }}</span>
+                      </div>
+                      <div class="text-muted small">
+                        <i class="bi bi-clipboard2 me-1"></i> {{ appointment.reason }}
+                      </div>
+                      @if (appointment.notes) {
+                        <div class="text-muted small mt-2 p-2 bg-light rounded">
+                          <i class="bi bi-info-circle me-1"></i>
+                          <em>{{ appointment.notes }}</em>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions & Upcoming Appointments -->
+    <div class="col-lg-4">
+      <!-- Quick Actions -->
+      <div class="card shadow-sm mb-4 quick-actions">
+        <div class="card-header">
+          <h6 class="mb-0">
+            <i class="bi bi-lightning-charge text-warning"></i> Acciones Rápidas
+          </h6>
+        </div>
+        <div class="card-body">
+          <div class="d-grid gap-3">
+            <a routerLink="/intranet/appointments/new" class="btn btn-primary">
+              <i class="bi bi-calendar-plus"></i> Nueva Cita
+            </a>
+            <a routerLink="/intranet/pets/register" class="btn btn-success">
+              <i class="bi bi-plus-circle"></i> Registrar Mascota
+            </a>
+            <a routerLink="/intranet/pets" class="btn btn-info text-white">
+              <i class="bi bi-list-ul"></i> Ver Todas las Mascotas
+            </a>
+            <a routerLink="/intranet/appointments" class="btn btn-outline-secondary">
+              <i class="bi bi-calendar3"></i> Ver Calendario
+            </a>
+          </div>
         </div>
       </div>
 
-      <canvas class="my-4 w-100" id="myChart" width="900" height="380"></canvas>
-
-      <h2>Section title</h2>
-      <div class="table-responsive">
-        <table class="table table-striped table-sm">
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Header</th>
-              <th scope="col">Header</th>
-              <th scope="col">Header</th>
-              <th scope="col">Header</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1,001</td>
-              <td>random</td>
-              <td>data</td>
-              <td>placeholder</td>
-              <td>text</td>
-            </tr>
-            <tr>
-              <td>1,002</td>
-              <td>placeholder</td>
-              <td>irrelevant</td>
-              <td>visual</td>
-              <td>layout</td>
-            </tr>
-            <tr>
-              <td>1,003</td>
-              <td>data</td>
-              <td>rich</td>
-              <td>dashboard</td>
-              <td>tabular</td>
-            </tr>
-            <tr>
-              <td>1,003</td>
-              <td>information</td>
-              <td>placeholder</td>
-              <td>illustrative</td>
-              <td>data</td>
-            </tr>
-            <tr>
-              <td>1,004</td>
-              <td>text</td>
-              <td>random</td>
-              <td>layout</td>
-              <td>dashboard</td>
-            </tr>
-            <tr>
-              <td>1,005</td>
-              <td>dashboard</td>
-              <td>irrelevant</td>
-              <td>text</td>
-              <td>placeholder</td>
-            </tr>
-            <tr>
-              <td>1,006</td>
-              <td>dashboard</td>
-              <td>illustrative</td>
-              <td>rich</td>
-              <td>data</td>
-            </tr>
-            <tr>
-              <td>1,007</td>
-              <td>placeholder</td>
-              <td>tabular</td>
-              <td>information</td>
-              <td>irrelevant</td>
-            </tr>
-            <tr>
-              <td>1,008</td>
-              <td>random</td>
-              <td>data</td>
-              <td>placeholder</td>
-              <td>text</td>
-            </tr>
-            <tr>
-              <td>1,009</td>
-              <td>placeholder</td>
-              <td>irrelevant</td>
-              <td>visual</td>
-              <td>layout</td>
-            </tr>
-            <tr>
-              <td>1,010</td>
-              <td>data</td>
-              <td>rich</td>
-              <td>dashboard</td>
-              <td>tabular</td>
-            </tr>
-            <tr>
-              <td>1,011</td>
-              <td>information</td>
-              <td>placeholder</td>
-              <td>illustrative</td>
-              <td>data</td>
-            </tr>
-            <tr>
-              <td>1,012</td>
-              <td>text</td>
-              <td>placeholder</td>
-              <td>layout</td>
-              <td>dashboard</td>
-            </tr>
-            <tr>
-              <td>1,013</td>
-              <td>dashboard</td>
-              <td>irrelevant</td>
-              <td>text</td>
-              <td>visual</td>
-            </tr>
-            <tr>
-              <td>1,014</td>
-              <td>dashboard</td>
-              <td>illustrative</td>
-              <td>rich</td>
-              <td>data</td>
-            </tr>
-            <tr>
-              <td>1,015</td>
-              <td>random</td>
-              <td>tabular</td>
-              <td>information</td>
-              <td>text</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- Upcoming Appointments -->
+      <div class="card shadow-sm upcoming-list">
+        <div class="card-header">
+          <h6 class="mb-0">
+            <i class="bi bi-clock text-info"></i> Próximas Citas
+          </h6>
+        </div>
+        <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+          @if (upcomingAppointments.length === 0) {
+            <div class="text-center py-4 empty-state">
+              <i class="bi bi-calendar-x"></i>
+              <p class="text-muted mb-0 mt-2">No hay citas próximas</p>
+            </div>
+          } @else {
+            <div class="list-group list-group-flush">
+              @for (appointment of upcomingAppointments; track appointment.id) {
+                <div class="list-group-item px-0 py-3">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div class="small flex-grow-1">
+                      <div class="fw-bold text-primary mb-1">
+                        <i class="bi bi-calendar3 me-1"></i>
+                        {{ appointment.appointmentDate | relativeDate }}
+                      </div>
+                      <div class="text-muted mb-2">
+                        <i class="bi bi-clock me-1"></i>
+                        {{ appointment.appointmentTime }}
+                      </div>
+                      <span class="badge bg-light text-dark">
+                        {{ appointment.type | appointmentType }}
+                      </span>
+                    </div>
+                    <span [class]="getStatusBadgeClass(appointment.status)">
+                      {{ appointment.status | appointmentStatus }}
+                    </span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <div class="card-footer">
+          <a routerLink="/intranet/appointments" class="text-decoration-none small fw-semibold">
+            Ver todas las citas <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
       </div>
-    </main>
+    </div>
   </div>
 </div>
